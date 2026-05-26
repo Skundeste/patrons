@@ -1,7 +1,7 @@
 import { writeFile } from "node:fs/promises";
 
 const API = "https://www.patreon.com/api/oauth2/v2";
-const TOKEN = process.env.PATREON_TOKEN;
+const TOKEN = (process.env.PATREON_TOKEN || "").trim();
 
 if (!TOKEN) {
   console.error("PATREON_TOKEN manquant (ajoute-le dans Settings > Secrets and variables > Actions).");
