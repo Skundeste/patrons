@@ -1,6 +1,10 @@
 name: Update patrons
 
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - patrons.json
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
