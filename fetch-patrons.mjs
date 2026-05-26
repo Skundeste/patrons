@@ -15,7 +15,6 @@ const headers = {
 
 const MEMBER_FIELDS = "fields%5Bmember%5D=full_name,patron_status,currently_entitled_amount_cents";
 const PAGE = "page%5Bcount%5D=500";
-const SORT = "sort=-currently_entitled_amount_cents";
 
 async function getJson(url) {
   const res = await fetch(url, { headers });
@@ -33,7 +32,7 @@ async function run() {
   }
   const campaignId = campaigns.data[0].id;
 
-  const base = `${API}/campaigns/${campaignId}/members?${MEMBER_FIELDS}&${PAGE}&${SORT}`;
+  const base = `${API}/campaigns/${campaignId}/members?${MEMBER_FIELDS}&${PAGE}`;
   let url = base;
   const patrons = [];
 
@@ -52,6 +51,8 @@ async function run() {
       : null;
     url = next ? `${base}&page%5Bcursor%5D=${encodeURIComponent(next)}` : null;
   }
+
+  patrons.sort((a, b) => b.cents - a.cents);
 
   const out = {
     updated: new Date().toISOString(),
